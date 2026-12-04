@@ -13,7 +13,7 @@ class Category extends Model
         'description'
     ];
 
-    // Relasi dengan Product (One to Many)
+    
     public function products()
     {
         return $this->hasMany(Product::class);

@@ -12,7 +12,7 @@
 
             <div class="row">
 
-                {{-- Gambar --}}
+                
                 <div class="col-md-4 mb-3">
                     @if ($product->image)
                         <img src="{{ asset('storage/' . $product->image) }}"
@@ -23,7 +23,6 @@
                     @endif
                 </div>
 
-                {{-- Informasi Product --}}
                 <div class="col-md-8">
 
                     <h3 class="text-primary">

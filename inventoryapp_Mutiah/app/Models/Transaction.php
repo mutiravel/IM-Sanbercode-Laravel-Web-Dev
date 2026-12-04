@@ -14,13 +14,13 @@ class Transaction extends Model
         'notes',
     ];
 
-    // Relasi dengan Product (Many to One)
+    
     public function product()
     {
         return $this->belongsTo(Product::class);
     }
 
-    // Relasi dengan User (Many to One)
+  
     public function user()
     {
         return $this->belongsTo(User::class);

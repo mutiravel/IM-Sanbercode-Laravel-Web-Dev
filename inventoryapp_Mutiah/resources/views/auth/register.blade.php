@@ -8,11 +8,11 @@
 
     <title>Register - Inventory App</title>
 
-    {{-- Bootstrap CSS --}}
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    {{-- Tabler Icons --}}
+    
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
@@ -29,7 +29,7 @@
 
                 <div class="card-body p-4 p-md-5">
 
-                    {{-- Header --}}
+                    
                     <div class="text-center mb-4">
 
                         <i class="ti ti-user-plus text-primary"
@@ -149,7 +149,6 @@
                 </div>
             </div>
 
-            {{-- Footer --}}
             <p class="text-center text-muted mt-4 small">
                 © 2026 Inventory App. All rights reserved.
             </p>

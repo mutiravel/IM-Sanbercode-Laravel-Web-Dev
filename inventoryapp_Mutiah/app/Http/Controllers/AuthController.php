@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman Register
+    
     public function showRegister()
     {
         return view('auth.register');
@@ -33,13 +33,13 @@ class AuthController extends Controller
         ->with('success', 'Register berhasil! Silakan login.');
 }
 
-    // Menampilkan halaman Login
+    
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // Proses Login
+   
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -59,7 +59,7 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
-    // Proses Logout
+    
     public function logout(Request $request)
     {
         Auth::logout();

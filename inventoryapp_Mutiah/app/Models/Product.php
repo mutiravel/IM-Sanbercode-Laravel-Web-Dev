@@ -15,13 +15,13 @@ class Product extends Model
         'category_id',
     ];
 
-    // Relasi dengan Category (Many to One)
+    
     public function category()
     {
         return $this->belongsTo(Category::class);
     }
 
-    // Relasi dengan Transaction (One to Many)
+  
     public function transactions()
     {
         return $this->hasMany(Transaction::class);

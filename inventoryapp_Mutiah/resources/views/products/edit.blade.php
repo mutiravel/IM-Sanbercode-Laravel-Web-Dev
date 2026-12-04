@@ -17,7 +17,7 @@
                 @csrf
                 @method('PUT')
 
-                {{-- Category --}}
+             
                 <div class="mb-3">
                     <label class="form-label">Category</label>
 
@@ -37,7 +37,7 @@
                     @enderror
                 </div>
 
-                {{-- Nama --}}
+              
                 <div class="mb-3">
                     <label class="form-label">Nama Product</label>
 
@@ -51,7 +51,7 @@
                     @enderror
                 </div>
 
-                {{-- Image --}}
+                
                 <div class="mb-3">
                     <label class="form-label">Image Product</label>
 
@@ -77,7 +77,7 @@
                     @enderror
                 </div>
 
-                {{-- Harga --}}
+                
                 <div class="mb-3">
                     <label class="form-label">Harga</label>
 
@@ -91,7 +91,6 @@
                     @enderror
                 </div>
 
-                {{-- Stock --}}
                 <div class="mb-3">
                     <label class="form-label">Stock</label>
 
@@ -105,7 +104,6 @@
                     @enderror
                 </div>
 
-                {{-- Deskripsi --}}
                 <div class="mb-3">
                     <label class="form-label">Deskripsi</label>
 

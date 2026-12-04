@@ -134,7 +134,7 @@ public function update(Request $request, string $id)
 
         $oldProduct = $products[$transaction->product_id];
 
-        // Kembalikan efek transaksi lama
+       
         if ($transaction->type == 'in') {
             $oldProduct->stock -= $transaction->amount;
         } else {
@@ -143,7 +143,7 @@ public function update(Request $request, string $id)
 
         $newProduct = $products[$request->product_id];
 
-        // Terapkan transaksi baru
+       
         if ($request->type == 'out') {
             if ($newProduct->stock < $request->amount) {
                 throw \Illuminate\Validation\ValidationException::withMessages([

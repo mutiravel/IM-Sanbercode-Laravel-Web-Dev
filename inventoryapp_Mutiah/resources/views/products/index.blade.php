@@ -19,7 +19,7 @@
 
                 <div class="card h-100 border-0">
 
-                    {{-- Gambar Product --}}
+                    
                     <img
                         src="{{ asset('storage/' . $product->image) }}"
                         class="card-img-top"
@@ -29,27 +29,26 @@
 
                     <div class="card-body">
 
-                        {{-- Nama Product --}}
+                        
                         <h5 class="card-title">
                             {{ Str::limit($product->name, 30, '...') }}
                         </h5>
 
-                        {{-- Harga --}}
                         <h6 class="text-primary">
                             {{ number_format($product->price, 0, ',', '.') }}
                         </h6>
 
-                        {{-- Stock --}}
+                        
                         <p class="text-primary">
                             Jumlah Stock: {{ $product->stock }}
                         </p>
 
-                        {{-- Deskripsi --}}
+                        
                         <p class="text-muted">
                             {{ Str::limit($product->description, 100) }}
                         </p>
 
-                        {{-- Detail --}}
+                        
                         <a href="{{ route('products.show', $product->id) }}"
                            class="btn btn-primary w-100 mb-2">
                             Read More
@@ -64,7 +63,6 @@
                             </a>
                             @endif
 
-                            {{-- Delete --}}
                             @if (auth()->user()->role === 'admin')
                             <form action="{{ route('products.destroy', $product->id) }}"
                                   method="POST"
