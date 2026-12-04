@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
@@ -35,10 +36,9 @@ class CategoryController extends Controller
 
     public function show(string $id)
     {
-        $category = DB::table('categories')
-            ->where('id', $id)->first();
+       $category = Category::with('products')->findOrFail($id);
 
-        return view('categories.show', compact('category'));
+    return view('categories.show', compact('category'));
     }
 
     public function edit(string $id)
@@ -67,11 +67,18 @@ class CategoryController extends Controller
     }
 
     public function destroy(string $id)
-    {
-        DB::table('categories')
-            ->where('id', $id)->delete();
+{
+    $category = Category::findOrFail($id);
 
-        return redirect('/categories');
+    if ($category->products()->exists()) {
+        return redirect()->route('categories.index')
+            ->with('error', 'Kategori tidak bisa dihapus karena masih memiliki produk!');
     }
+
+    $category->delete();
+
+    return redirect()->route('categories.index')
+        ->with('success', 'Kategori berhasil dihapus!');
+}
 }
  

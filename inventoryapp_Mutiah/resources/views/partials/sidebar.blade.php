@@ -2,9 +2,21 @@
       <!-- Sidebar scroll-->
       <div>
         <div class="brand-logo d-flex align-items-center justify-content-between">
-          <a href="./index.html" class="text-nowrap logo-img">
-            <img src="{{asset('template/src/assets/images/logos/logo-light.svg')}}" alt="" />
-          </a>
+        <a class="navbar-brand d-flex align-items-center" href="#">
+            <div class="d-flex align-items-center">
+                <i class="ti ti-user-circle fs-8 me-2"></i>
+
+                <div>
+                    <h5 class="mb-0">
+                        {{ Auth::user()->name ?? 'Guest' }}
+                    </h5>
+
+                    <small class="text-muted">
+                        {{ Auth::user()->role ?? 'User' }}
+                    </small>
+                </div>
+            </div>
+        </a>
           <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse">
             <i class="ti ti-x fs-8"></i>
           </div>
@@ -28,22 +40,37 @@
               <i class="ti ti-dots nav-small-cap-icon fs-6"></i>
               <span class="hide-menu">FORM</span>
             </li>
+            
+             @if (auth()->check() && auth()->user()->role === 'admin')
             <li class="sidebar-item">
-              <a class="sidebar-link" href="/Register" aria-expanded="false">
-                <span>
-                  <iconify-icon icon="solar:layers-minimalistic-bold-duotone" class="fs-6"></iconify-icon>
-                </span>
-                <span class="hide-menu">Form Input</span>
-              </a>
+                <a class="sidebar-link" href="{{ route('categories.index') }}" aria-expanded="false">
+                    <span>
+                        <iconify-icon icon="solar:widget-2-bold-duotone" class="fs-6"></iconify-icon>
+                    </span>
+                    <span class="hide-menu">Category</span>
+                </a>
             </li>
-                  <li class="sidebar-item">
-              <a class="sidebar-link" href="/categories" aria-expanded="false">
+        @endif
+
+        {{-- Menu Product: Admin dan Staff --}}
+        <li class="sidebar-item">
+            <a class="sidebar-link" href="{{ route('products.index') }}" aria-expanded="false">
                 <span>
-                  <iconify-icon icon="solar:widget-2-bold-duotone" class="fs-6"></iconify-icon>
+                    <iconify-icon icon="solar:box-bold-duotone" class="fs-6"></iconify-icon>
                 </span>
-                <span class="hide-menu">Category</span>
-              </a>
-            </li> 
+                <span class="hide-menu">Product</span>
+            </a>
+        </li>
+
+        {{-- Menu Transaction: Admin dan Staff --}}
+        <li class="sidebar-item">
+            <a class="sidebar-link" href="{{ route('transactions.index') }}" aria-expanded="false">
+                <span>
+                    <iconify-icon icon="solar:bill-list-bold-duotone" class="fs-6"></iconify-icon>
+                </span>
+                <span class="hide-menu">Transaction</span>
+            </a>
+        </li>
           </ul>
           
         </nav>
